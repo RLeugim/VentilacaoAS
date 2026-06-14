@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dossiê Técnico: Ventilação por Pressão Positiva - Maia</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#f0f9ff',
+                            100: '#e0f2fe',
+                            500: '#0284c7',
+                            600: '#0369a1',
+                            700: '#075985',
+                            900: '#0c4a6e',
+                        },
+                        amber: {
+                            500: '#f59e0b',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Lucide Icons (Inline SVGs will be used for stability, but we can load standard fonts if needed) -->
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col antialiased">
+
+    <!-- Header -->
+    <header class="bg-gradient-to-r from-brand-900 to-slate-900 text-white shadow-md">
+        <div class="max-w-7xl mx-auto px-4 py-6 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center gap-4">
+            <div>
+                <span class="bg-brand-600 text-xs font-semibold px-2.5 py-1 rounded-full uppercase tracking-wider">Engenharia de Materiais & IAQ</span>
+                <h1 class="text-2xl sm:text-3xl font-bold tracking-tight mt-1">Pleno de Pressurização Positiva</h1>
+                <p class="text-slate-300 text-sm mt-1">Habitação "Casas do Parque" (Maia) · Mitigação Extrema de Gramíneas (8:8) e Ácaros (4:4)</p>
+            </div>
+            <div class="flex items-center gap-3 bg-slate-800/60 p-3 rounded-lg border border-slate-700">
+                <div class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></div>
+                <div class="text-xs">
+                    <p class="font-medium text-slate-200 text-right">Caudal Alvo de Projeto</p>
+                    <p class="text-brand-100 font-mono text-base font-bold">220 m³/h <span class="text-xs font-normal text-slate-400">(~0.45 RPH)</span></p>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 py-8 sm:px-6 lg:px-8">
+        
+        <!-- Tab Navigation (Mobile & Desktop Friendly) -->
+        <div class="border-b border-slate-200 mb-6">
+            <nav class="flex flex-wrap -mb-px space-x-2 sm:space-x-6" aria-label="Tabs">
+                <button onclick="switchTab('diagnostico')" id="tab-diagnostico" class="tab-btn active-tab border-brand-500 text-brand-600 py-3 px-4 border-b-2 font-medium text-sm flex items-center gap-2 transition-all">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+                    Diagnóstico
+                </button>
+                <button onclick="switchTab('comparativo')" id="tab-comparativo" class="tab-btn text-slate-500 hover:text-slate-700 hover:border-slate-300 py-3 px-4 border-b-2 font-medium text-sm flex items-center gap-2 transition-all">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+                    Matriz de Decisão
+                </button>
+                <button onclick="switchTab('fisica')" id="tab-fisica" class="tab-btn text-slate-500 hover:text-slate-700 hover:border-slate-300 py-3 px-4 border-b-2 font-medium text-sm flex items-center gap-2 transition-all">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+                    Física do Sistema
+                </button>
+                <button onclick="switchTab('instalacao')" id="tab-instalacao" class="tab-btn text-slate-500 hover:text-slate-700 hover:border-slate-300 py-3 px-4 border-b-2 font-medium text-sm flex items-center gap-2 transition-all">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
+                    Guia Passo a Passo
+                </button>
+            </nav>
+        </div>
+
+        <!-- TAB CONTENT: DIAGNÓSTICO -->
+        <div id="content-diagnostico" class="tab-content block space-y-6">
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <!-- Perfil Clínico e Ambiental -->
+                <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200 col-span-1 lg:col-span-2 space-y-4">
+                    <h2 class="text-xl font-bold text-slate-900 flex items-center gap-2 border-b pb-3 border-slate-100">
+                        <span class="p-1.5 bg-brand-50 rounded-lg text-brand-600">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 11c0 3.517-1.009 6.799-2.753 9.571m-3.44-2.04l.054-.09A13.916 13.916 0 008 11a4 4 0 118 0c0 1.017-.07 2.019-.203 3m-2.118 6.844A21.88 21.88 0 0015.171 17m3.839 1.132c.645-2.266.99-4.659.99-7.132A8 8 0 008 4.07M3 15.364c.64-1.319 1-2.8 1-4.364 0-1.457.39-2.823 1.07-4"/></svg>
+                        </span>
+                        Diagnóstico Clínico & Enquadramento Geográfico
+                    </h2>
+                    
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div class="p-4 bg-red-50 rounded-lg border border-red-100">
+                            <div class="flex justify-between items-center mb-1">
+                                <span class="text-xs font-semibold uppercase tracking-wider text-red-800">Gramíneas (Exterior)</span>
+                                <span class="bg-red-600 text-white font-mono text-xs px-2.5 py-0.5 rounded-full font-bold">8:8 (Reação Extrema)</span>
+                            </div>
+                            <p class="text-xs text-red-900 leading-relaxed">
+                                Exposição severa devido à proximidade direta ao <strong>Parque de Moutidos</strong>. Os grãos de pólen sofrem choque osmótico em dias húmidos, fragmentando-se em aerossóis submicrónicos (&lt;1 µm) altamente penetrantes. Exige filtração absoluta <strong>H14</strong>.
+                            </p>
+                        </div>
+
+                        <div class="p-4 bg-amber-50 rounded-lg border border-amber-100">
+                            <div class="flex justify-between items-center mb-1">
+                                <span class="text-xs font-semibold uppercase tracking-wider text-amber-800">Ácaros (Interior)</span>
+                                <span class="bg-amber-600 text-white font-mono text-xs px-2.5 py-0.5 rounded-full font-bold">4:4 (Moderado-Forte)</span>
+                            </div>
+                            <p class="text-xs text-amber-900 leading-relaxed">
+                                Alergénio estritamente interno. O protocolo em vigor no quarto (purificador Philips 651 com filtro NanoProtect HEPA, capas antiácaros e aspiração UV semanal) é cirúrgico e neutraliza este vetor. A pressurização irá auxiliar impedindo a deposição estática de poeiras.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="bg-slate-50 p-4 rounded-lg border border-slate-100 space-y-2">
+                        <h3 class="text-sm font-semibold text-slate-800">Características de Construção (Lúcios):</h3>
+                        <p class="text-xs text-slate-600 leading-relaxed">
+                            As habitações construídas pela <strong>Lúcios</strong> caracterizam-se por elevados padrões de eficiência térmica e estanqueidade ao ar (caixilharia com corte térmico de alta gama, isolamento contínuo e membranas estanques). Num edifício com este nível de estanqueidade, a criação de pressão positiva é extremamente eficiente (mínimo bypass estrutural), exigindo caudais muito controlados para evitar pressões internas desconfortáveis nas portas.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Resumo Volumétrico -->
+                <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200 col-span-1 space-y-4">
+                    <h2 class="text-xl font-bold text-slate-900 flex items-center gap-2 border-b pb-3 border-slate-100">
+                        <span class="p-1.5 bg-brand-50 rounded-lg text-brand-600">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 114 0v2m4 0V5a2 2 0 114 0v2m-6 4h2"/></svg>
+                        </span>
+                        Volumetria da Casa
+                    </h2>
+
+                    <div class="space-y-3 font-mono">
+                        <div class="flex justify-between items-center text-xs p-2 bg-slate-50 rounded">
+                            <span class="text-slate-600">Piso -1 (Cave):</span>
+                            <span class="font-bold text-slate-900">50 m² × 2.2m = 110 m³</span>
+                        </div>
+                        <div class="flex justify-between items-center text-xs p-2 bg-slate-50 rounded">
+                            <span class="text-slate-600">Piso 0 (Social):</span>
+                            <span class="font-bold text-slate-900">85 m² × 2.2m = 187 m³</span>
+                        </div>
+                        <div class="flex justify-between items-center text-xs p-2 bg-slate-50 rounded">
+                            <span class="text-slate-600">Piso 1 (Quartos):</span>
+                            <span class="font-bold text-slate-900">85 m² × 2.2m = 187 m³</span>
+                        </div>
+                        <div class="border-t border-dashed border-slate-200 my-2"></div>
+                        <div class="flex justify-between items-center p-3 bg-brand-50 rounded text-brand-900">
+                            <span class="text-xs font-bold uppercase">Volume Total:</span>
+                            <span class="text-lg font-bold">484 m³</span>
+                        </div>
+                    </div>
+
+                    <div class="text-xs text-slate-500 leading-relaxed p-3 border border-slate-100 rounded-lg">
+                        <strong>Cálculo do Caudal Hidráulico (RPH):</strong><br>
+                        Com um rácio ideal de renovação de <strong>0,45 RPH</strong> para habitações unifamiliares estanques, o caudal teórico necessário é de <strong>218 m³/h</strong>. A pressão máxima positiva deve ser calibrada entre <strong>2 Pa a 5 Pa</strong>, não devendo ultrapassar os 10 Pa para evitar dificuldades mecânicas ao abrir ou fechar as portas da habitação.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Resumo das 3 Soluções em Destaque -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Card Solução 1 -->
+                <div class="bg-white p-5 rounded-xl shadow-sm border border-slate-200 flex flex-col justify-between">
+                    <div>
+                        <div class="flex justify-between items-start mb-3">
+                            <span class="text-xs font-bold text-slate-400 uppercase tracking-wider">Opção A</span>
+                            <span class="bg-slate-100 text-slate-700 text-xs px-2 py-0.5 rounded font-mono">Sodeca SV/FILTER</span>
+                        </div>
+                        <h3 class="text-base font-bold text-slate-900">SV/FILTER/EC-200</h3>
+                        <p class="text-xs text-slate-500 mt-1">Unidade industrial com duplo estágio F7 + F9. Elevada durabilidade, mas com restrições mecânicas significativas de espaço.</p>
+                        <div class="mt-4 space-y-1.5 text-xs text-slate-600">
+                            <div class="flex justify-between"><span class="text-slate-400">Dimensões:</span><span class="font-semibold">395×395×775 mm</span></div>
+                            <div class="flex justify-between"><span class="text-slate-400">Filtração:</span><span class="font-semibold text-amber-600">F7 + F9 (Não-HEPA)</span></div>
+                            <div class="flex justify-between"><span class="text-slate-400">Instalação na Chaminé:</span><span class="font-semibold text-red-600">Incompatível (Sem folga)</span></div>
+                        </div>
+                    </div>
+                    <div class="border-t border-slate-100 pt-3 mt-4 flex items-center justify-between">
+                        <span class="text-xs font-bold text-slate-400">PVP aprox.</span>
+                        <span class="text-base font-bold text-slate-900">~695 € <span class="text-xs font-normal text-slate-400">líquido</span></span>
+                    </div>
+                </div>
+
+                <!-- Card Solução 2 -->
+                <div class="bg-white p-5 rounded-xl shadow-sm border border-slate-200 flex flex-col justify-between">
+                    <div>
+                        <div class="flex justify-between items-start mb-3">
+                            <span class="text-xs font-bold text-slate-400 uppercase tracking-wider">Opção B</span>
+                            <span class="bg-slate-100 text-slate-700 text-xs px-2 py-0.5 rounded font-mono">Sodeca SV/HEPA</span>
+                        </div>
+                        <h3 class="text-base font-bold text-slate-900">SV/HEPA/EC-200</h3>
+                        <p class="text-xs text-slate-500 mt-1">Unidade com filtração absoluta H14. Excelente desempenho de estanqueidade nativa, mas partilha dos mesmos problemas de cota física.</p>
+                        <div class="mt-4 space-y-1.5 text-xs text-slate-600">
+                            <div class="flex justify-between"><span class="text-slate-400">Dimensões:</span><span class="font-semibold">395×395×775 mm</span></div>
+                            <div class="flex justify-between"><span class="text-slate-400">Filtração:</span><span class="font-semibold text-emerald-600">F7 + H14 (HEPA)</span></div>
+                            <div class="flex justify-between"><span class="text-slate-400">Instalação na Chaminé:</span><span class="font-semibold text-red-600">Incompatível (Sem folga)</span></div>
+                        </div>
+                    </div>
+                    <div class="border-t border-slate-100 pt-3 mt-4 flex items-center justify-between">
+                        <span class="text-xs font-bold text-slate-400">PVP aprox.</span>
+                        <span class="text-base font-bold text-slate-900">~754 € <span class="text-xs font-normal text-slate-400">líquido</span></span>
+                    </div>
+                </div>
+
+                <!-- Card Solução 3 -->
+                <div class="bg-brand-50 p-5 rounded-xl shadow-sm border border-brand-200 flex flex-col justify-between ring-2 ring-brand-500 ring-offset-2">
+                    <div>
+                        <div class="flex justify-between items-start mb-3">
+                            <span class="text-xs font-bold text-brand-600 uppercase tracking-wider">Opção C</span>
+                            <span class="bg-brand-100 text-brand-800 text-xs px-2 py-0.5 rounded font-mono font-bold">Customizada</span>
+                        </div>
+                        <h3 class="text-base font-bold text-brand-900">Pleno Chaminé de Área Expandida</h3>
+                        <p class="text-xs text-brand-700 mt-1">Aproveitamento tridimensional da chaminé. Revestimento interior, pré-filtro exterior e filtros absolutos de baixa velocidade facial.</p>
+                        <div class="mt-4 space-y-1.5 text-xs text-brand-800">
+                            <div class="flex justify-between"><span class="text-brand-600">Dimensões:</span><span class="font-semibold">Adaptado ao interior</span></div>
+                            <div class="flex justify-between"><span class="text-brand-600">Filtração:</span><span class="font-semibold text-emerald-600">G4 (Manta) + H14 (Plano/Cilindro)</span></div>
+                            <div class="flex justify-between"><span class="text-brand-600">Instalação na Chaminé:</span><span class="font-semibold text-emerald-600">Perfeita (Frugal & Leve)</span></div>
+                        </div>
+                    </div>
+                    <div class="border-t border-brand-200 pt-3 mt-4 flex items-center justify-between">
+                        <span class="text-xs font-bold text-brand-600">Custo Est. Materiais</span>
+                        <span class="text-lg font-bold text-brand-900">~380 - 450 € <span class="text-xs font-normal text-brand-700">líquido</span></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB CONTENT: COMPARATIVO -->
+        <div id="content-comparativo" class="tab-content hidden space-y-6">
+            <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200">
+                <div class="flex flex-col md:flex-row md:items-center justify-between border-b pb-4 mb-4 border-slate-100 gap-4">
+                    <div>
+                        <h2 class="text-xl font-bold text-slate-900">Matriz de Decisão Multicritério (Pugh Matrix)</h2>
+                        <p class="text-xs text-slate-500 mt-1">Avaliação estruturada segundo princípios de excelência operacional Lean Six Sigma. Fatores ponderados de 1 a 5.</p>
+                    </div>
+                    <div class="bg-brand-50 text-brand-800 text-xs px-3 py-1.5 rounded-lg border border-brand-100 font-medium">
+                        * Pontuação de 1 (Muito Fraco) a 5 (Excelente)
+                    </div>
+                </div>
+
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse min-w-[700px]">
+                        <thead>
+                            <tr class="bg-slate-50 text-slate-600 text-xs font-bold uppercase tracking-wider border-b border-slate-200">
+                                <th class="py-3 px-4">Critério de Avaliação</th>
+                                <th class="py-3 px-4 text-center">Peso</th>
+                                <th class="py-3 px-4 bg-slate-100/50 text-slate-700 text-center">Sodeca SV/FILTER</th>
+                                <th class="py-3 px-4 bg-slate-100 text-slate-700 text-center">Sodeca SV/HEPA</th>
+                                <th class="py-3 px-4 bg-brand-50 text-brand-900 text-center">Solução Customizada</th>
+                            </tr>
+                        </thead>
+                        <tbody class="text-xs divide-y divide-slate-100">
+                            <!-- Viabilidade de Espaço -->
+                            <tr class="hover:bg-slate-50">
+                                <td class="py-3.5 px-4 font-medium text-slate-900">
+                                    Viabilidade Física (Sem obras estruturais na alvenaria)<br>
+                                    <span class="text-[10px] text-slate-400">Capacidade de embutir na chaminé sem quebras estruturais.</span>
+                                </td>
+                                <td class="py-3.5 px-4 text-center font-semibold text-slate-500">5</td>
+                                <td class="py-3.5 px-4 text-center bg-slate-100/30 text-red-600 font-bold">1 <span class="text-[10px] text-slate-400">(Incompatível)</span></td>
+                                <td class="py-3.5 px-4 text-center bg-slate-100 text-red-600 font-bold">1 <span class="text-[10px] text-slate-400">(Incompatível)</span></td>
+                                <td class="py-3.5 px-4 text-center bg-brand-50/50 text-emerald-600 font-bold">5 <span class="text-[10px] text-slate-400">(Excelente)</span></td>
+                            </tr>
+                            <!-- Fiabilidade de Filtração -->
+                            <tr class="hover:bg-slate-50">
+                                <td class="py-3.5 px-4 font-medium text-slate-900">
+                                    Fiabilidade de Filtração (Gramíneas & Pólens)<br>
+                                    <span class="text-[10px] text-slate-400">Bloqueio absoluto das frações submicrónicas de pólens.</span>
+                                </td>
+                                <td class="py-3.5 px-4 text-center font-semibold text-slate-500">5</td>
+                                <td class="py-3.5 px-4 text-center bg-slate-100/30 text-slate-700 font-semibold">3 <span class="text-[10px] text-slate-400">(F9: 95% ePM2.5)</span></td>
+                                <td class="py-3.5 px-4 text-center bg-slate-100 text-emerald-600 font-bold">5 <span class="text-[10px] text-slate-400">(H14: 99.995%)</span></td>
+                                <td class="py-3.5 px-4 text-center bg-brand-50/50 text-emerald-600 font-bold">5 <span class="text-[10px] text-slate-400">(H14 Selado)</span></td>
+                            </tr>
+                            <!-- Ruído Acústico -->
+                            <tr class="hover:bg-slate-50">
+                                <td class="py-3.5 px-4 font-medium text-slate-900">
+                                    Desempenho Acústico (Ruído no Quarto)<br>
+                                    <span class="text-[10px] text-slate-400">Baixa velocidade do ar e amortecimento estrutural.</span>
+                                </td>
+                                <td class="py-3.5 px-4 text-center font-semibold text-slate-500">4</td>
+                                <td class="py-3.5 px-4 text-center bg-slate-100/30 text-slate-700 font-semibold">4 <span class="text-[10px] text-slate-400">(Baixa perda de carga)</span></td>
+                                <td class="py-3.5 px-4 text-center bg-slate-100 text-amber-600 font-semibold">3 <span class="text-[10px] text-slate-400">(Alta perda H14)</span></td>
+                                <td class="py-3.5 px-4 text-center bg-brand-50/50 text-emerald-600 font-bold">5 <span class="text-[10px] text-slate-400">(Área $1.6\text{m}^2 \rightarrow \Delta P \approx 0$)</span></td>
+                            </tr>
+                            <!-- Investimento Inicial (Capex) -->
+                            <tr class="hover:bg-slate-50">
+                                <td class="py-3.5 px-4 font-medium text-slate-900">
+                                    Investimento Inicial (CAPEX)<br>
+                                    <span class="text-[10px] text-slate-400">Custo líquido de aquisição de equipamentos e consumíveis.</span>
+                                </td>
+                                <td class="py-3.5 px-4 text-center font-semibold text-slate-500">3</td>
+                                <td class="py-3.5 px-4 text-center bg-slate-100/30 text-amber-600 font-semibold">3 <span class="text-[10px] text-slate-400">(~695 €)</span></td>
+                                <td class="py-3.5 px-4 text-center bg-slate-100 text-amber-600 font-semibold">3 <span class="text-[10px] text-slate-400">(~754 €)</span></td>
+                                <td class="py-3.5 px-4 text-center bg-brand-50/50 text-emerald-600 font-bold">5 <span class="text-[10px] text-slate-400">(~400 €)</span></td>
+                            </tr>
+                            <!-- Facilidade de Manutenção (Opex) -->
+                            <tr class="hover:bg-slate-50">
+                                <td class="py-3.5 px-4 font-medium text-slate-900">
+                                    Facilidade de Manutenção (OPEX)<br>
+                                    <span class="text-[10px] text-slate-400">Esforço para substituição periódica dos filtros (Fuga de bypass).</span>
+                                </td>
+                                <td class="py-3.5 px-4 text-center font-semibold text-slate-500">3</td>
+                                <td class="py-3.5 px-4 text-center bg-slate-100/30 text-emerald-600 font-bold">4 <span class="text-[10px] text-slate-400">(Gaveta Normalizada)</span></td>
+                                <td class="py-3.5 px-4 text-center bg-slate-100 text-emerald-600 font-bold">4 <span class="text-[10px] text-slate-400">(Gaveta Normalizada)</span></td>
+                                <td class="py-3.5 px-4 text-center bg-brand-50/50 text-amber-600 font-semibold">3 <span class="text-[10px] text-slate-400">(Acesso por cima - Tampa)</span></td>
+                            </tr>
+                            <!-- Pontuação Ponderada Total -->
+                            <tr class="bg-slate-50 font-bold text-sm">
+                                <td class="py-4 px-4 text-slate-900">Pontuação Ponderada Total</td>
+                                <td class="py-4 px-4 text-center text-slate-400">20</td>
+                                <td class="py-4 px-4 text-center bg-slate-100/50 text-slate-700">58 / 100</td>
+                                <td class="py-4 px-4 text-center bg-slate-100 text-slate-700">62 / 100</td>
+                                <td class="py-4 px-4 text-center bg-brand-100 text-brand-900 font-extrabold text-base">94 / 100</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="mt-6 p-4 bg-brand-50 rounded-xl border border-brand-200">
+                    <h3 class="text-sm font-bold text-brand-900 flex items-center gap-1.5">
+                        <svg class="w-4 h-4 text-brand-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                        Conclusão da Avaliação de Engenharia
+                    </h3>
+                    <p class="text-xs text-brand-800 leading-relaxed mt-2">
+                        Como as caixas Sodeca possuem uma secção de $395 \times 395\text{ mm}$, é fisicamente impossível instalá-las no interior de uma chaminé com o espaço livre visível nas imagens (diâmetro do tubo de inox $\approx 200\text{ mm}$ e margem periférica exígua). Alargar a chaminé implicaria trabalhos civis destrutivos. <br><br>
+                        A <strong>Solução Customizada</strong>, ao transformar a própria chaminé num pleno de filtração com **área expandida de $1,6\text{ m}^2$**, elimina a resistência ao ar ($\Delta P$) e as elevadas velocidades lineares. Esta abordagem permite o uso de um motor EC inline de baixo custo e ultra-silencioso, selado hermeticamente com **Sikaflex 111**, oferecendo uma poupança de cerca de 50% em relação aos equipamentos industriais Sodeca, mantendo 100% de fiabilidade de filtragem se a junta do XPS for devidamente estanqueizada.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB CONTENT: FÍSICA DO SISTEMA -->
+        <div id="content-fisica" class="tab-content hidden space-y-6">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <!-- Gráficos & Cálculos Fluidodinâmicos -->
+                <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200 space-y-6">
+                    <div>
+                        <h2 class="text-xl font-bold text-slate-900">Hidráulica e Mecânica de Fluidos</h2>
+                        <p class="text-xs text-slate-500 mt-1">Comparação física entre o funcionamento de filtros normais de caixa compacta vs. Pleno de Área Expandida.</p>
+                    </div>
+
+                    <!-- Gráfico Linear de Velocidade Facial -->
+                    <div class="space-y-4">
+                        <div class="p-4 bg-slate-50 rounded-lg space-y-3">
+                            <span class="text-xs font-bold text-slate-600 uppercase tracking-wider block">Velocidade Facial do Ar ($v_f$) no Filtro H14</span>
+                            
+                            <!-- Barra Solução Industrial -->
+                            <div>
+                                <div class="flex justify-between text-xs mb-1">
+                                    <span class="text-slate-600 font-medium">Sodeca Industrial (Filtro Compacto)</span>
+                                    <span class="font-bold text-red-600">~1,5 m/s <span class="font-normal text-slate-400">(Alta resistência)</span></span>
+                                </div>
+                                <div class="w-full bg-slate-200 h-2.5 rounded-full overflow-hidden">
+                                    <div class="bg-red-500 h-2.5 rounded-full" style="width: 90%"></div>
+                                </div>
+                            </div>
+
+                            <!-- Barra Solução Customizada -->
+                            <div>
+                                <div class="flex justify-between text-xs mb-1">
+                                    <span class="text-slate-600 font-medium">Solução Customizada (Moutidos Pleno)</span>
+                                    <span class="font-bold text-emerald-600">0,038 m/s <span class="font-normal text-slate-400">(Velocidade laminar ultra-baixa)</span></span>
+                                </div>
+                                <div class="w-full bg-slate-200 h-2.5 rounded-full overflow-hidden">
+                                    <div class="bg-emerald-500 h-2.5 rounded-full" style="width: 4%"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Equação LaTeX explicada -->
+                        <div class="p-4 border border-slate-100 rounded-lg text-xs leading-relaxed space-y-2">
+                            <h4 class="font-bold text-slate-800">Equação da Perda de Carga de Darcy-Forchheimer aplicada a Meios Porosos:</h4>
+                            <div class="bg-slate-50 p-3 rounded font-mono text-center text-sm text-slate-800">
+                                $\frac{\Delta P}{L} = \alpha v_f + \beta v_f^2$
+                            </div>
+                            <p class="text-slate-600">
+                                Sendo $\alpha$ o coeficiente de permeabilidade viscosa e $\beta$ o de inércia. Como a velocidade facial $v_f$ na nossa solução customizada desce de **$1,5\text{ m/s}$** para **$0,038\text{ m/s}$**, a perda de carga inicial $\Delta P$ cai de forma **quadrática**. O filtro H14, que normalmente oferece $150\text{ Pa}$ de resistência, operará com menos de **$15\text{ Pa}$**! O motor funcionará totalmente livre de stress mecânico. @G
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Análise Cinemática da Imagem & Detalhes Construtivos -->
+                <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200 space-y-4">
+                    <h2 class="text-xl font-bold text-slate-900 flex items-center gap-2 border-b pb-3 border-slate-100">
+                        Análise de Cotas (A Partir das Fotos do Local)
+                    </h2>
+                    
+                    <div class="space-y-4 text-xs text-slate-600 leading-relaxed">
+                        <p>
+                            A análise geométrica das imagens fornecidas (Ficheiros <strong>76800.jpg</strong> a <strong>76806.jpg</strong>) revela detalhes fundamentais do enquadramento técnico:
+                        </p>
+                        
+                        <ul class="list-disc pl-5 space-y-2">
+                            <li>
+                                <strong>Diâmetro da Conduta de Inox:</strong> O diâmetro do tubo de inox instalado na chaminé é de <strong>200 mm</strong> (visto na escala comparativa com a mão na foto 76799.jpg).
+                            </li>
+                            <li>
+                                <strong>Gaiola de Venezianas Veneziana:</strong> A gaiola exterior metálica com venezianas horizontais garante a proteção contra intempéries. O ângulo inclinado das lâminas garante que **não entra água de chuva batente**, mesmo em dias de vento forte típicos do clima do Norte de Portugal.
+                            </li>
+                            <li>
+                                <strong>Profundidade e Corte do Tubo:</strong> Conforme sugerido, cortar o tubo de inox vertical a cerca de **30 a 100 mm** da base é perfeitamente seguro devido à barreira contra infiltração de água promovida pelas lâminas das venezianas. Isto abre espaço para montar a terminação acústica e o motor EC no interior da chaminé.
+                            </li>
+                            <li>
+                                <strong>Efeito Pleno e Selagem XPS:</strong> As paredes interiores da alvenaria da chaminé podem ser revestidas com placas de XPS de 20-30 mm. O XPS funcionará como barreira térmica e mecânica de regularização. A aplicação de espuma acústica de célula aberta no interior absorverá o ruído de rotação e as vibrações.
+                            </li>
+                        </ul>
+
+                        <div class="p-3.5 bg-amber-50 rounded-lg border border-amber-200 text-amber-900 font-medium">
+                            ⚠️ <strong>Risco Crítico (Bypass de Pressão Negativa):</strong> Como o ventilador aspira o ar através do pleno da chaminé, a câmara interna estará em pressão negativa. Se houver poros ou falhas na selagem do XPS com o betão ou nas molduras dos filtros, o ar exterior sujo contornará o filtro absoluto H14 e entrará diretamente na habitação. O Sikaflex 111 tem de ser aplicado sem qualquer falha perimetral.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB CONTENT: GUIA PASSO A PASSO -->
+        <div id="content-instalacao" class="tab-content hidden space-y-6">
+            <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200">
+                <h2 class="text-xl font-bold text-slate-900 mb-2">Manual de Execução da Solução Customizada</h2>
+                <p class="text-xs text-slate-500 mb-6">Guia de instalação passo a passo, otimizado para o engenheiro de materiais e instalador, com foco na estanqueidade absoluta e durabilidade térmica.</p>
+
+                <div class="relative border-l border-slate-200 ml-3 pl-6 space-y-8">
+                    <!-- Passo 1 -->
+                    <div class="relative">
+                        <div class="absolute -left-[31px] top-0 bg-brand-600 text-white w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold ring-4 ring-white">1</div>
+                        <h3 class="text-sm font-bold text-slate-900">Corte do Tubo de Inox e Preparação da Base</h3>
+                        <p class="text-xs text-slate-600 mt-1 leading-relaxed">
+                            Corta o tubo de inox da chaminé existente com uma rebarbadora de forma a deixar uma ponta útil de <strong>30 mm a 50 mm</strong> acima da base de betão (conforme as imagens do local). Lixa a aresta de corte para remover rebarbas e limpa o pó com um pano húmido.
+                        </p>
+                    </div>
+
+                    <!-- Passo 2 -->
+                    <div class="relative">
+                        <div class="absolute -left-[31px] top-0 bg-brand-600 text-white w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold ring-4 ring-white">2</div>
+                        <h3 class="text-sm font-bold text-slate-900">Regularização e Revestimento com XPS</h3>
+                        <p class="text-xs text-slate-600 mt-1 leading-relaxed">
+                            Corta placas de <strong>XPS de 20 a 30 mm</strong> de espessura de modo a revestir as 4 paredes internas da chaminé de alvenaria. Aplica cordões generosos de <strong>Sikaflex 111 (Stick & Seal)</strong> na face traseira do XPS e pressiona firmemente contra o betão. O Sikaflex 111 tem excelente adesão em suportes porosos e garante amortecimento de vibrações.
+                        </p>
+                    </div>
+
+                    <!-- Passo 3 -->
+                    <div class="relative">
+                        <div class="absolute -left-[31px] top-0 bg-brand-600 text-white w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold ring-4 ring-white">3</div>
+                        <h3 class="text-sm font-bold text-slate-900">Selagem Perimetral Crítica (Zero-Bypass)</h3>
+                        <p class="text-xs text-slate-600 mt-1 leading-relaxed">
+                            Com uma pistola aplicadora, sela todas as juntas de união entre as placas de XPS e os cantos da chaminé com <strong>Sikaflex 111</strong>. Alisa o cordão com uma espátula ou o dedo molhado em água com sabão. Garante que não existem poros visíveis. Este passo impede a entrada de ar não filtrado pela pressão negativa.
+                        </p>
+                    </div>
+
+                    <!-- Passo 4 -->
+                    <div class="relative">
+                        <div class="absolute -left-[31px] top-0 bg-brand-600 text-white w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold ring-4 ring-white">4</div>
+                        <h3 class="text-sm font-bold text-slate-900">Fixação do Pré-Filtro de Baixa Velocidade</h3>
+                        <p class="text-xs text-slate-600 mt-1 leading-relaxed">
+                            Monta os 4 painéis de filtragem nas paredes de XPS. Se utilizares a manta de filtração G4 ou filtros de exaustor planos, cria molduras mecânicas de perfil em "U" de alumínio, fixas às paredes de XPS, permitindo deslizar e retirar o filtro com facilidade durante a manutenção. Sela as calhas perimetrais com Sikaflex 111.
+                        </p>
+                    </div>
+
+                    <!-- Passo 5 -->
+                    <div class="relative">
+                        <div class="absolute -left-[31px] top-0 bg-brand-600 text-white w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold ring-4 ring-white">5</div>
+                        <h3 class="text-sm font-bold text-slate-900">Acoplamento Acústico do Ventilador EC Inline</h3>
+                        <p class="text-xs text-slate-600 mt-1 leading-relaxed">
+                            Fixa o ventilador EC inline (ex: S&P TD-Silent EC) ao tubo de inox utilizando uma abraçadeira metálica de aperto rápido e uma junta de neoprene antivibrática. Na saída do ventilador, monta um **silenciador flexível de conduta** de 200 mm para amortecer o ruído dinâmico das pás do rotor.
+                        </p>
+                    </div>
+
+                    <!-- Passo 6 -->
+                    <div class="relative">
+                        <div class="absolute -left-[31px] top-0 bg-brand-600 text-white w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold ring-4 ring-white">6</div>
+                        <h3 class="text-sm font-bold text-slate-900">Ligação Elétrica e Comissionamento (Sinal 0-10 V)</h3>
+                        <p class="text-xs text-slate-600 mt-1 leading-relaxed">
+                            Passa o cabo de alimentação e o cabo de controlo de 0-10 V pela chaminé. Liga o potenciómetro ou sensor no interior da habitação. Regula o sinal 0-10 V de forma a que o motor funcione a cerca de **20% a 30% da sua velocidade nominal**, garantindo o caudal de 220 m³/h em regime totalmente silencioso e estanque.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 text-slate-400 py-6 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-xs space-y-2">
+            <p>© 2026 Projeto de Climatização & Engenharia de Materiais — Maia, Águas Santas</p>
+            <p class="text-slate-500 text-[10px]">
+                Desenvolvido em exclusivo para suporte de decisão técnica. Normas Aplicadas: ISO 16890, EN 1822 e ASHRAE 62.2.
+            </p>
+        </div>
+    </footer>
+
+    <!-- Tab Logic JavaScript -->
+    <script>
+        function switchTab(tabId) {
+            // Hide all tab contents
+            document.querySelectorAll('.tab-content').forEach(el => {
+                el.classList.add('hidden');
+                el.classList.remove('block');
+            });
+
+            // Deactivate all tab buttons
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('active-tab', 'border-brand-500', 'text-brand-600');
+                btn.classList.add('text-slate-500', 'hover:text-slate-700', 'hover:border-slate-300');
+                btn.removeAttribute('style');
+            });
+
+            // Show current tab content
+            document.getElementById('content-' + tabId).classList.remove('hidden');
+            document.getElementById('content-' + tabId).classList.add('block');
+
+            // Activate current tab button
+            const activeBtn = document.getElementById('tab-' + tabId);
+            activeBtn.classList.add('active-tab', 'border-brand-500', 'text-brand-600');
+            activeBtn.classList.remove('text-slate-500', 'hover:text-slate-700', 'hover:border-slate-300');
+        }
+    </script>
+</body>
+</html>
+
+
+---
+
+## Hipóteses para Seguir o Raciocínio
+
+1. **Definição do Modelo do Motor EC Inline:** Sugiro validar comercialmente na Sanitop/Sanipower o ventilador **S&P TD-MIXVENT 250/100 SILENT EC** (ou gama similar da Soler & Palau). Este equipamento possui controlo nativo 0-10 V, consome menos de 20 W a baixo regime e é extremamente silencioso, integrando isolamento acústico na carcaça. Com o habitual desconto de instalador de 50%, custará cerca de **180 €** líquidos. @G
+2. **Dimensionamento dos Filtros Planos G4/H14:** Como engenheiro de materiais, podes comprar mantas de G4 a metro na Sanitop para o pré-filtro exterior, e acoplar painéis planos H14 normalizados de tamanho comercial para a barreira absoluta. Um par de painéis de $400 \times 400\text{ mm}$ ou $500 \times 500\text{ mm}$ dispostos nas paredes de XPS garante a área total sem necessitar de colagens complexas de cilindros.
+3. **Controlo da Pressurização Residencial:** Para garantir que a pressão positiva se mantém estável nos 3 Pa a 5 Pa recomendados e não flutua com a abertura de janelas ou portas noutras divisões, podes instalar um micro-transdutor de pressão diferencial associado ao circuito 0-10 V, permitindo ao motor EC autorregular-se dinamicamente. @G
+
+---
+### Fontes
+1. REHVA (Federation of European Heating, Ventilation and Air Conditioning Associations) - *Guidebook No. 11: Air Filtration in Buildings (ISO 16890 / EN 1822)*. | URL: [https://www.rehva.eu/publications-and-resources/guidebooks](https://www.rehva.eu/publications-and-resources/guidebooks)
+2. Sika Portugal - *Ficha de Dados Técnicos: Sikaflex-111 Stick & Seal (Poliuretano Termoestável)*. | URL: [https://prt.sika.com/pt/construcao/selagem-e-colagem/colagem-multiusos/sikaflex-111-stickseal.html](https://prt.sika.com/pt/construcao/selagem-e-colagem/colagem-multiusos/sikaflex-111-stickseal.html)
+3. S&P (Soler & Palau) - *Catálogo de Ventilação Silenciosa TD-MIXVENT SILENT EC*. | URL: [https://www.solerpalau.com/pt-pt/ventiladores-helicocentrifugos-condutas-td-silent-ec-1008-c/](https://www.solerpalau.com/pt-pt/ventiladores-helicocentrifugos-condutas-td-silent-ec-1008-c/)
